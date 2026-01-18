@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>YOTOI App</title>
+  <meta charset="UTF-8">
+</head>
+<body>
+
+<h2>Login (Demo)</h2>
+<input placeholder="Gmail or Mobile"><br><br>
+<button onclick="login()">Login</button>
+
+<hr>
+
+<h2>YOTOI Game</h2>
+<p>Level: <span id="level">1</span> / 40</p>
+<p>Score: <span id="score">0</span></p>
+<button onclick="play()">Play Level</button>
+
+<hr>
+
+<h2>Topper</h2>
+<p id="topper">No topper yet</p>
+
+<hr>
+
+<h2>Upload (Local Demo)</h2>
+<input type="file"><br><br>
+<input placeholder="Paste link here">
+
+<hr>
+
+<h2>Privacy Policy</h2>
+<p>
+This app does not collect, store or share any personal data.
+All data remains on the user's device only.
+</p>
+
+<script>
+let level = 1;
+let score = 0;
+
+function login(){
+  alert("Login successful (demo only)");
+}
+
+function play(){
+  if(level <= 40){
+    score += 10;
+    level++;
+    document.getElementById("level").innerText = level;
+    document.getElementById("score").innerText = score;
+    localStorage.setItem("topper","You - "+score+" points");
+    document.getElementById("topper").innerText = localStorage.getItem("topper");
+  }else{
+    alert("Game Finished!");
+  }
+}
+
+if(localStorage.getItem("topper")){
+  document.getElementById("topper").innerText = localStorage.getItem("topper");
+}
+</script>
+
+</body>
+</html>
